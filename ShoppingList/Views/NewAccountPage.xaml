@@ -16,9 +16,9 @@
                     <Entry x:Name="txtPassword2" Placeholder="Retype Password" IsPassword="True" />
                 </Border>
                 <Border Stroke="Gray" StrokeThickness="1"  Margin="15,15,0,60">
-                    <Entry x:Name="txtEamil" Placeholder="Enter Email Address" IsPassword="True" />
+                    <Entry x:Name="txtEmail" Placeholder="Enter Email Address" />
                 </Border>
-                <Button Text="Create Account"  BackgroundColor="Green" TextColor="White" FontAttributes="Bold"/>
+                <Button Text="Create Account"  Clicked="CreateAccount_OnClicked" BackgroundColor="Green" TextColor="White" FontAttributes="Bold"/>
             </StackLayout>
     </ContentPage.Content>
 </ContentPage>

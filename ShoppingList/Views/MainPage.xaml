@@ -35,6 +35,8 @@
                 </ListView.ItemTemplate>
             </ListView>   
             
+            <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Text="clear List" />
+            
         </Grid>
     </ContentPage.Content>
 </ContentPage>

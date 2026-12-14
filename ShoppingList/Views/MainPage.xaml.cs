@@ -131,7 +131,7 @@ public partial class MainPage : ContentPage
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Delete,
-                RequestUri = new Uri("https://joewetzel.com/fvtc/account/data"),
+                RequestUri = new Uri("https://joewetzel.com/fvtc/account/data/"),
                 Content = new StringContent(data, Encoding.UTF8, "application/json")
             
             };

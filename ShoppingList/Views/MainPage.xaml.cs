@@ -87,12 +87,25 @@ public partial class MainPage : ContentPage
 
     }
 
-    private void MenuItem_OnClicked(object sender, EventArgs e)
+    async void MenuItem_OnClicked(object sender, EventArgs e)
     {
-        var mi = ((MenuItem)sender).CommandParameter.ToString();
+        var dataID = ((MenuItem)sender).CommandParameter.ToString();
         var data = JsonConvert.SerializeObject(new UserData(dataID,null,App.SessionKey));
+        
+        var client = new HttpClient();
 
+        var request = new HttpRequestMessage
+        {
+        Method = HttpMethod.Delete,
+        RequestUri = new Uri("https://joewetzel.com/fvtc/account/data"),
+        Content = new StringContent(data, Encoding.UTF8, "application/json")
+
+            
+        };
+
+        await client.SendAsync(request);
         
-        
+        LoadData();
+
     }
 }

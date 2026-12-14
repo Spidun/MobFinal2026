@@ -25,8 +25,11 @@
             <ListView x:Name="lstData" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3">
                 <ListView.ItemTemplate>
                     <DataTemplate>
+                   
                         <TextCell Text="{Binding dataValue}">
-                            <MenuItem Clicked="MenuItem_OnClicked" Text="Delete" IsDestructive="True" CommandParameter="Binding dataID "/>
+                                <TextCell.ContextActions>
+                             <MenuItem Clicked="MenuItem_OnClicked" Text="Delete" IsDestructive="True" CommandParameter="Binding dataID "/>
+                           <TextCell.ContextActions>             
                         </TextCell>
                     </DataTemplate>
                 </ListView.ItemTemplate>

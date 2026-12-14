@@ -18,8 +18,14 @@ public partial class MainPage : ContentPage
         Title = "Shopping List Pro";
         this.Loaded += MainPage_Loaded;
         LP.Unloaded += LP_UnLoaded;
+        lstData.Refreshing += LstDataOnRefreshing;
     }
 
+    async void LstDataOnRefreshing(object sender, EventArgs e)
+    {
+        LoadData();
+        lstData.IsRefreshing = false;
+    }
     private void LP_UnLoaded(object sender, EventArgs e)
     {
         OnAppearing1();

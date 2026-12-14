@@ -118,7 +118,7 @@ public partial class MainPage : ContentPage
     async void Clear_OnClicked(object sender, EventArgs e)
     {
         var client = new HttpClient();
-        var response = await client.GetAsync(new Uri("https://joewetzel.com/fvtc/account/data"));
+        var response = await client.GetAsync(new Uri("https://joewetzel.com/fvtc/account/data/" + App.SessionKey));
         var wsJson = response.Content.ReadAsStringAsync().Result;
 
         var UserDataObject = JsonConvert.DeserializeObject<UserDataCollection>(wsJson);
@@ -131,7 +131,7 @@ public partial class MainPage : ContentPage
             var request = new HttpRequestMessage
             {
                 Method = HttpMethod.Delete,
-                RequestUri = new Uri("https://joewetzel.com/fvtc/account/data/"),
+                RequestUri = new Uri("https://joewetzel.com/fvtc/account/data"),
                 Content = new StringContent(data, Encoding.UTF8, "application/json")
             
             };

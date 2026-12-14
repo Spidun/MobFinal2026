@@ -114,4 +114,31 @@ public partial class MainPage : ContentPage
         LoadData();
 
     }
+
+    async void Clear_OnClicked(object sender, EventArgs e)
+    {
+        var client = new HttpClient();
+        var response = await client.GetAsync(new Uri("https://joewetzel.com/fvtc/account/data"));
+        var wsJson = response.Content.ReadAsStringAsync().Result;
+
+        var UserDataObject = JsonConvert.DeserializeObject<UserDataCollection>(wsJson);
+
+        foreach (var item in UserDataObject.UserDataItems)
+        {
+           
+            var data = JsonConvert.SerializeObject(new UserData(item.dataID, null, App.SessionKey));
+                
+            var request = new HttpRequestMessage
+            {
+                Method = HttpMethod.Delete,
+                RequestUri = new Uri("https://joewetzel.com/fvtc/account/data"),
+                Content = new StringContent(data, Encoding.UTF8, "application/json")
+            
+            };
+            await client.SendAsync(request);
+
+        }
+        
+        LoadData();
+    }
 }

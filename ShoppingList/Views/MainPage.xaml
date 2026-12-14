@@ -35,7 +35,7 @@
                 </ListView.ItemTemplate>
             </ListView>   
             
-            <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Text="clear List" />
+            <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Text="Clear List" Clicked="Clear_OnClicked"/>
             
         </Grid>
     </ContentPage.Content>
